@@ -8,15 +8,40 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
-  <title>নামাজের সময়সূচী (Siddik)</title>
+
+<style>
+.siddik-profile {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d9b96e;
+  flex-shrink: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+}
+</style>
+
+<title>নামাজের সময়সূচী (Siddik)</title>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="হোম">
-      <span class="brand-mark">☾</span><span><strong>নামাজের সময়সূচী</strong><small>SIDDIK</small></span>
-    </a>
+  <img src="1798301687747.png" alt="Siddik" class="siddik-profile">
+  <span>
+    <strong>নামাজের সময়সূচী</strong>
+    <small>প্রতিষ্ঠাতা ও পরিচালনায়: SIDDIK</small>
+  </span>
+</a>
     <button id="installBtn" class="icon-btn" hidden aria-label="অ্যাপ ইনস্টল করুন">⇩</button>
-  </header>
+  </header
 
   <main id="appMain">
     <section id="homePage" class="page active">
