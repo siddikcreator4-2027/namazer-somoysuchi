@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#103d32" />
+  <meta name="description" content="নামাজের সময়সূচী (Siddik) — বাংলাদেশের নামাজের সময়, কিবলা, কুরআন ও দোয়া।" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>নামাজের সময়সূচী (Siddik)</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="হোম">
+      <span class="brand-mark">☾</span><span><strong>নামাজের সময়সূচী</strong><small>SIDDIK</small></span>
+    </a>
+    <button id="installBtn" class="icon-btn" hidden aria-label="অ্যাপ ইনস্টল করুন">⇩</button>
+  </header>
+
+  <main id="appMain">
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-top"><span class="eyebrow">আপনার প্রতিদিনের ইবাদতের সঙ্গী</span><span class="moon">☾</span></div>
+        <h1 id="todayDate">আজকের নামাজের সময়</h1>
+        <p id="hijriDate" class="muted-light">ইসলামিক তারিখ লোড হচ্ছে…</p>
+        <div class="location-line"><span>⌖</span><span id="locationLabel">এলাকা নির্ধারণ করুন</span><button id="changeLocationBtn" class="text-btn">পরিবর্তন</button></div>
+        <div class="next-prayer"><div><span class="eyebrow">পরবর্তী নামাজ</span><h2 id="nextPrayerName">সময় লোড হচ্ছে</h2></div><div class="countdown" id="countdown">--:--:--</div></div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">DAILY PRAYER</span><h2>আজকের সময়সূচি</h2></div><span id="todayGregorian" class="date-chip"></span></div>
+      <div id="prayerList" class="prayer-list"><div class="loading-card">নামাজের সময় সংগ্রহ করা হচ্ছে…</div></div>
+      <p class="note">সময়গুলো নির্বাচিত এলাকার অবস্থান ও গণনা-পদ্ধতি অনুযায়ী API থেকে নেওয়া হয়। স্থানীয় মসজিদের সময়ের সঙ্গে সামান্য পার্থক্য হতে পারে।</p>
+
+      <div class="quick-grid">
+        <button class="quick-card" data-page="calendarPage"><span>▦</span><strong>মাসিক ক্যালেন্ডার</strong><small>পুরো মাসের সময়সূচি</small></button>
+        <button class="quick-card" data-page="qiblaPage"><span>◉</span><strong>কিবলার দিক</strong><small>কাবার দিক নির্ণয়</small></button>
+        <button class="quick-card" data-page="quranPage"><span>۞</span><strong>আল-কুরআন</strong><small>আরবি ও বাংলা অর্থ</small></button>
+        <button class="quick-card" data-page="duaPage"><span>🤲</span><strong>দৈনন্দিন দোয়া</strong><small>প্রয়োজনীয় দোয়া</small></button>
+      </div>
+    </section>
+
+    <section id="calendarPage" class="page">
+      <div class="page-title"><span class="eyebrow">MONTHLY SCHEDULE</span><h1>মাসিক নামাজের সময়</h1><p>আপনার নির্বাচিত এলাকার পুরো মাসের সময়সূচি।</p></div>
+      <div class="month-controls"><button id="prevMonth" class="outline-btn">‹ আগের</button><strong id="monthLabel">এই মাস</strong><button id="nextMonth" class="outline-btn">পরের ›</button></div>
+      <div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>ফজর</th><th>যোহর</th><th>আসর</th><th>মাগরিব</th><th>এশা</th></tr></thead><tbody id="calendarBody"><tr><td colspan="6">মাসিক সময়সূচি লোড হচ্ছে…</td></tr></tbody></table></div>
+      <p class="note">সূর্যোদয় ও সূর্যাস্তের সময় হোম পেজে দেখানো হয়।</p>
+    </section>
+
+    <section id="qiblaPage" class="page">
+      <div class="page-title"><span class="eyebrow">QIBLA DIRECTION</span><h1>কিবলার দিক</h1><p>আপনার অবস্থান থেকে কাবা শরিফের দিক নির্ণয় করুন।</p></div>
+      <div class="qibla-card"><div id="compass" class="compass"><div class="compass-n">N</div><div class="compass-e">E</div><div class="compass-s">S</div><div class="compass-w">W</div><div id="qiblaNeedle" class="needle">▲</div><div class="kaaba">🕋</div></div><strong id="qiblaAngle" class="qibla-angle">—°</strong><p id="qiblaMessage">অবস্থান শনাক্ত করলে কিবলার দিক দেখানো হবে।</p><button id="qiblaLocateBtn" class="primary-btn">আমার অবস্থান শনাক্ত করুন</button></div>
+      <p class="note">কম্পাসের দিক নির্ভুল পেতে ফোনে কম্পাস সেন্সর প্রয়োজন। এই অ্যাপ কিবলার ভৌগোলিক বিয়ারিং দেখায়; সেন্সর না থাকলে ফোন ঘুরিয়ে উত্তর দিকের সঙ্গে মিলিয়ে নিন।</p>
+    </section>
+
+    <section id="quranPage" class="page">
+      <div class="page-title"><span class="eyebrow">AL-QURAN</span><h1>পবিত্র আল-কুরআন</h1><p>সূরা নির্বাচন করে আরবি আয়াত ও বাংলা অনুবাদ পড়ুন।</p></div>
+      <label class="field-label" for="surahSelect">সূরা নির্বাচন</label><select id="surahSelect" class="field"><option value="">সূরার তালিকা লোড হচ্ছে…</option></select>
+      <div id="quranContent" class="quran-content"><div class="loading-card">কুরআনের সূরার তালিকা লোড হচ্ছে…</div></div>
+      <p class="note">বাংলা অনুবাদ ও আরবি পাঠ বাহ্যিক Quran API থেকে আসে। গুরুত্বপূর্ণ তিলাওয়াত ও অর্থ নির্ভরযোগ্য মুদ্রিত মুসহাফের সঙ্গে মিলিয়ে নিন।</p>
+    </section>
+
+    <section id="duaPage" class="page">
+      <div class="page-title"><span class="eyebrow">DAILY DUAS</span><h1>দৈনন্দিন দোয়া</h1><p>প্রতিদিনের জীবনে পড়ার কয়েকটি পরিচিত দোয়া।</p></div>
+      <article class="dua-card"><span class="eyebrow">ঘুম থেকে ওঠার দোয়া</span><p class="arabic" dir="rtl">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</p><p>অর্থ: সমস্ত প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করেছেন এবং তাঁর কাছেই পুনরুত্থান।</p><small>সূত্র: সহিহ বুখারি</small></article>
+      <article class="dua-card"><span class="eyebrow">জ্ঞান বৃদ্ধির দোয়া</span><p class="arabic" dir="rtl">رَبِّ زِدْنِي عِلْمًا</p><p>অর্থ: হে আমার রব, আমার জ্ঞান বৃদ্ধি করে দিন।</p><small>সূরা ত্ব-হা, ২০:১১৪</small></article>
+      <article class="dua-card"><span class="eyebrow">দুনিয়া ও আখিরাতের কল্যাণের দোয়া</span><p class="arabic" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p>অর্থ: হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন, আর আমাদের আগুনের শাস্তি থেকে রক্ষা করুন।</p><small>সূরা আল-বাকারা, ২:২০১</small></article>
+    </section>
+
+    <section id="settingsPage" class="page">
+      <div class="page-title"><span class="eyebrow">PREFERENCES</span><h1>সেটিংস</h1><p>আপনার এলাকার তথ্য ও নামাজের সময় গণনার পদ্ধতি নির্ধারণ করুন।</p></div>
+      <div class="settings-card">
+        <label class="field-label" for="divisionSelect">বিভাগ</label><select id="divisionSelect" class="field"><option value="">বিভাগ নির্বাচন করুন</option></select>
+        <label class="field-label" for="districtSelect">জেলা</label><select id="districtSelect" class="field" disabled><option value="">আগে বিভাগ নির্বাচন করুন</option></select>
+        <button id="saveDistrictBtn" class="primary-btn full">নির্বাচিত এলাকা সংরক্ষণ</button>
+        <button id="gpsBtn" class="outline-btn full">⌖ GPS দিয়ে বর্তমান অবস্থান নিন</button>
+      </div>
+      <div class="settings-card">
+        <label class="field-label" for="methodSelect">নামাজের সময় গণনা-পদ্ধতি</label><select id="methodSelect" class="field"><option value="1">করাচি / University of Islamic Sciences</option><option value="3">Muslim World League</option><option value="2">ISNA</option></select>
+        <label class="field-label" for="schoolSelect">আসরের হিসাব</label><select id="schoolSelect" class="field"><option value="1">হানাফি</option><option value="0">শাফেয়ি / মালিকি / হাম্বলি</option></select>
+        <button id="saveCalcBtn" class="primary-btn full">গণনা-পদ্ধতি সংরক্ষণ</button>
+      </div>
+      <div class="settings-card"><h3>নামাজের নোটিফিকেশন</h3><p class="small-muted">এই সংস্করণে অ্যাপ খোলা থাকা অবস্থায় নামাজের সময় হলে ব্রাউজার নোটিফিকেশন দেওয়া যাবে।</p><button id="notifyBtn" class="outline-btn full">নোটিফিকেশন চালু করুন</button><p id="notifyStatus" class="small-muted"></p></div>
+      <div class="settings-card about"><strong>নামাজের সময়সূচী (Siddik)</strong><p>সংস্করণ ১.০ · বাংলাদেশ</p><p class="small-muted">নামাজের সময় API: AlAdhan · কুরআন API: AlQuran Cloud</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="প্রধান মেনু">
+    <button class="nav-item active" data-page="homePage"><span>⌂</span><small>হোম</small></button>
+    <button class="nav-item" data-page="calendarPage"><span>▦</span><small>ক্যালেন্ডার</small></button>
+    <button class="nav-item" data-page="qiblaPage"><span>◉</span><small>কিবলা</small></button>
+    <button class="nav-item" data-page="quranPage"><span>۞</span><small>কুরআন</small></button>
+    <button class="nav-item" data-page="settingsPage"><span>⚙</span><small>সেটিংস</small></button>
+  </nav>
+
+  <dialog id="locationDialog" class="dialog"><form method="dialog"><button class="dialog-close" aria-label="বন্ধ করুন">×</button><h2>এলাকা নির্বাচন</h2><p>GPS ব্যবহার করুন অথবা সেটিংস থেকে জেলা নির্বাচন করুন।</p><button id="dialogGpsBtn" type="button" class="primary-btn full">⌖ GPS দিয়ে অবস্থান নিন</button><button id="dialogSettingsBtn" type="button" class="outline-btn full">জেলা নির্বাচন করুন</button></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

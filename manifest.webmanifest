@@ -1,0 +1,14 @@
+{
+  "name": "নামাজের সময়সূচী (Siddik)",
+  "short_name": "Siddik Prayer",
+  "description": "নামাজের সময়, কিবলা, কুরআন ও দোয়া",
+  "lang": "bn-BD",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#103d32",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
